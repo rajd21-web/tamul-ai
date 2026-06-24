@@ -17,8 +17,8 @@ Tamul AI is an AI-powered podcast agent featuring dual hosts for interactive dis
 
 1. **Clone the repository**  
    ```bash
-   git clone https://github.com/yourusername/tamul_ai.git
-   cd tamul_ai
+   git clone https://github.com/rajd21-web/tamul-ai.git
+   cd tamul-ai
    ```
 
 2. **Backend Setup**
@@ -26,7 +26,8 @@ Tamul AI is an AI-powered podcast agent featuring dual hosts for interactive dis
 
    ```bash
    python -m venv venv
-   source venv/bin/activate  # Windows: venv\Scripts\activate
+   # Windows PowerShell
+   .\venv\Scripts\Activate.ps1
    ```
 
    b. Install Python dependencies
@@ -58,25 +59,37 @@ Tamul AI is an AI-powered podcast agent featuring dual hosts for interactive dis
    ```bash
    cd frontend
    npm install
-   npm start
+   npm run dev
    ```
 
-   The React dev server runs at [http://localhost:3000](http://localhost:3000).
+   The React dev server runs at [http://localhost:5173](http://localhost:5173).
 
 4. **Running the Backend Server**
 
    ```bash
    cd ..
-   uvicorn app.app:app --host 0.0.0.0 --port 8000 --reload
+   uvicorn app:app --reload
    ```
 
    * API: [http://localhost:8000](http://localhost:8000)
    * Docs: [http://localhost:8000/docs](http://localhost:8000/docs)
 
+
+## 🔐 Environment Variables
+
+Create a `.env` file in the root folder:
+
+```env
+GOOGLE_GENAI_API_KEY=your_gemini_api_key
+GOOGLE_APPLICATION_CREDENTIALS=path_to_your_service_account_json
+```
+
+Do not upload `.env` or your Google service-account JSON file to GitHub.
+
 ## 🔗 Integrations
 
 * **Google TTS/STT** – real-time speech generation & transcription
-* **Gemini 2.0 Flash** – advanced AI dialogue generation
+* **Gemini API integration** for AI-powered summarization and        dialogue generation
 * **Redis** – ultra-fast caching & task queue management
 
 ## 🤝 Contributing
@@ -89,7 +102,7 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 
 ## 💡 Author
 
-**Tamul AI Team**
+**Tamul AI**
 
 ---
 
